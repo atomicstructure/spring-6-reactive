@@ -20,6 +20,13 @@ public class BeerController {
 
     private final BeerService beerService;
 
+    @DeleteMapping(BEER_PATH_ID)
+    Mono<ResponseEntity<Void>> deleteBeerByIdr(@PathVariable("beerId") Integer beerId
+                                                 ){
+        return beerService.deleteBeerById(beerId)
+                .map(response ->
+                    ResponseEntity.noContent().build());
+    }
     @PatchMapping(BEER_PATH_ID)
     Mono<ResponseEntity<Void>> patchExistingBeer(@PathVariable("beerId") Integer beerId,
                                                   @RequestBody BeerDTO beerDTO){

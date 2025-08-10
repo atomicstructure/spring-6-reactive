@@ -1,6 +1,5 @@
 package com.samantha.spring6reactive.services;
 
-import com.samantha.spring6reactive.domain.Beer;
 import com.samantha.spring6reactive.mappers.BeerMapper;
 import com.samantha.spring6reactive.models.BeerDTO;
 import com.samantha.spring6reactive.repositories.BeerRepository;
@@ -72,5 +71,10 @@ public class BeerServiceImpl implements BeerService {
                     return foundBeer;
                 }).flatMap(beerRepository::save)
                 .map(beerMapper::beerToBeerDto);
+    }
+
+    @Override
+    public Mono<Void> deleteBeerById(Integer beerId) {
+        return beerRepository.deleteById(beerId);
     }
 }

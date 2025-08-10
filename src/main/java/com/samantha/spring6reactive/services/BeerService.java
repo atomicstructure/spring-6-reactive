@@ -1,12 +1,8 @@
 package com.samantha.spring6reactive.services;
 
-import com.samantha.spring6reactive.domain.Beer;
 import com.samantha.spring6reactive.models.BeerDTO;
-import org.springframework.http.ResponseEntity;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
-import java.util.Optional;
 
 public interface BeerService {
 
@@ -19,5 +15,7 @@ public interface BeerService {
     Mono<BeerDTO> updateBeer(Integer beerId, BeerDTO beerDTO);
 
     Mono<BeerDTO> patchBeer(Integer beerId, BeerDTO beerDTO);
+
+    Mono<Void> deleteBeerById(Integer beerId);
 }
 
