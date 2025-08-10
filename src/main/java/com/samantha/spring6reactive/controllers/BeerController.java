@@ -20,13 +20,17 @@ public class BeerController {
 
     private final BeerService beerService;
 
+    @PatchMapping(BEER_PATH_ID)
+    Mono<ResponseEntity<Void>> patchExistingBeer(@PathVariable("beerId") Integer beerId,
+                                                  @RequestBody BeerDTO beerDTO){
+        return beerService.patchBeer(beerId, beerDTO)
+                .map(updateDto -> ResponseEntity.ok().build());
+    }
     @PutMapping(BEER_PATH_ID)
-    ResponseEntity<Object> updateExistingBeer(@PathVariable("beer") Integer beerId,
-                                                 @RequestBody BeerDTO beerDTO){
-        beerService.updateBeer(beerId, beerDTO).subscribe();
-
-        return ResponseEntity.ok().build();
-
+    Mono<ResponseEntity<Void>> updateExistingBeer(@PathVariable("beerId") Integer beerId,
+                                                  @RequestBody BeerDTO beerDTO){
+        return beerService.updateBeer(beerId, beerDTO)
+                .map(savedDto -> ResponseEntity.ok().build());
     }
 
     @PostMapping(BEER_PATH)

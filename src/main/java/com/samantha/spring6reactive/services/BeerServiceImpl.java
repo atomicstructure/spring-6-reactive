@@ -49,4 +49,28 @@ public class BeerServiceImpl implements BeerService {
                 }).flatMap(beerRepository::save)
                 .map(beerMapper::beerToBeerDto);
     }
+
+    @Override
+    public Mono<BeerDTO> patchBeer(Integer beerId, BeerDTO beerDTO) {
+        return beerRepository.findById(beerId)
+                .map(foundBeer -> {
+                    if (beerDTO.getBeerName() != null) {
+                        foundBeer.setBeerName(beerDTO.getBeerName());
+                    }
+                    if (beerDTO.getBeerStyle() != null) {
+                        foundBeer.setBeerStyle(beerDTO.getBeerStyle());
+                    }
+                    if (beerDTO.getUpc() != null) {
+                        foundBeer.setUpc(beerDTO.getUpc());
+                    }
+                    if (beerDTO.getPrice() != null) {
+                        foundBeer.setPrice(beerDTO.getPrice());
+                    }
+                    if (beerDTO.getQuantityOnHand() != null) {
+                        foundBeer.setQuantityOnHand(beerDTO.getQuantityOnHand());
+                    }
+                    return foundBeer;
+                }).flatMap(beerRepository::save)
+                .map(beerMapper::beerToBeerDto);
+    }
 }
