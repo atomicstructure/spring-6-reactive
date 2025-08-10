@@ -1,13 +1,16 @@
 package com.samantha.spring6reactive.services;
 
 import com.samantha.spring6reactive.domain.Beer;
+import com.samantha.spring6reactive.models.BeerDTO;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 public interface BeerService {
 
-    Flux<Beer> listBeers();
+    Flux<BeerDTO> listBeers();
 
-    Mono<Beer> getBeerById(Integer beerId);
+    Mono<BeerDTO> getBeerById(Integer beerId);
+
+    Mono<BeerDTO> saveNewBeer(BeerDTO beerDTO);
 }
 

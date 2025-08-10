@@ -8,7 +8,7 @@ import org.mapstruct.Mapper;
 @Mapper
 public interface BeerMapper {
 
-    Beer beerToBeerDto(Beer beer);
+    Beer beerDtoToBeer(BeerDTO dto);
 
-    BeerDTO beerDtoToBeer(BeerDTO beerDTO);
+    BeerDTO beerToBeerDto(Beer beer);
 }

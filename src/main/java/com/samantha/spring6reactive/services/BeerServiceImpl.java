@@ -2,6 +2,7 @@ package com.samantha.spring6reactive.services;
 
 import com.samantha.spring6reactive.domain.Beer;
 import com.samantha.spring6reactive.mappers.BeerMapper;
+import com.samantha.spring6reactive.models.BeerDTO;
 import com.samantha.spring6reactive.repositories.BeerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,14 +17,22 @@ public class BeerServiceImpl implements BeerService {
     private final BeerMapper beerMapper;
 
     @Override
-    public Flux<Beer> listBeers() {
+    public Flux<BeerDTO> listBeers() {
         return beerRepository.findAll()
                 .map(beerMapper::beerToBeerDto);
     }
 
     @Override
-    public Mono<Beer> getBeerById(Integer beerId) {
+    public Mono<BeerDTO> getBeerById(Integer beerId) {
         return beerRepository.findById(beerId)
+                .map(beerMapper::beerToBeerDto);
+    }
+
+
+
+    @Override
+    public Mono<BeerDTO> saveNewBeer(BeerDTO beerDTO) {
+        return beerRepository.save(beerMapper.beerDtoToBeer(beerDTO))
                 .map(beerMapper::beerToBeerDto);
     }
 }
