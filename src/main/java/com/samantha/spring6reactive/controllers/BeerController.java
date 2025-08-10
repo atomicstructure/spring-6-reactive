@@ -1,7 +1,6 @@
 package com.samantha.spring6reactive.controllers;
 
 
-import com.samantha.spring6reactive.domain.Beer;
 import com.samantha.spring6reactive.models.BeerDTO;
 import com.samantha.spring6reactive.services.BeerService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +19,15 @@ public class BeerController {
 
 
     private final BeerService beerService;
+
+    @PutMapping(BEER_PATH_ID)
+    ResponseEntity<Object> updateExistingBeer(@PathVariable("beer") Integer beerId,
+                                                 @RequestBody BeerDTO beerDTO){
+        beerService.updateBeer(beerId, beerDTO).subscribe();
+
+        return ResponseEntity.ok().build();
+
+    }
 
     @PostMapping(BEER_PATH)
     Mono<ResponseEntity<Void>> createNewBeer(@RequestBody BeerDTO beerDTO) {
