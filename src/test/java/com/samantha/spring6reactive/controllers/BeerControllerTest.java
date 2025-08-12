@@ -71,6 +71,13 @@ class BeerControllerTest {
                 .header("Content-type", "application/json")
                 .exchange();
     }
+
+    @Test
+    void testUpdateNotFound() {
+        webTestClient.get().uri(BeerController.BEER_PATH_ID, 10)
+                .exchange()
+                .expectStatus().isNotFound();
+    }
     @Test
     void testUpdateBeer() {
         webTestClient.put().uri(BeerController.BEER_PATH_ID, 1)
