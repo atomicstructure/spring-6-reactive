@@ -41,4 +41,12 @@ class BeerControllerTest {
                 .header("Content-type", "application/json")
                 .exchange();
     }
+
+    @Test
+    void testUpdateBeer() {
+        webTestClient.put().uri(BeerController.BEER_PATH_ID, 1)
+                .body(Mono.just(BeerRepositoryTest.getTestBeer()), BeerDTO.class)
+                .header("Content-type", "application/json")
+                .exchange();
+    }
 }
