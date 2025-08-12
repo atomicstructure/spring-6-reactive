@@ -49,4 +49,11 @@ class BeerControllerTest {
                 .header("Content-type", "application/json")
                 .exchange();
     }
+
+    @Test
+    void testDeleteBeer() {
+        webTestClient.delete().uri(BeerController.BEER_PATH_ID, 1)
+                .header("Content-type", "application/json")
+                .exchange();
+    }
 }
