@@ -27,6 +27,13 @@ class BeerControllerTest {
                 .expectBody().jsonPath("$.size()").isEqualTo(5);
     }
 
+
+    @Test
+    void testGetByIDNotFound() {
+        webTestClient.get().uri(BeerController.BEER_PATH_ID, 10)
+                .exchange()
+                .expectStatus().isNotFound();
+    }
     @Test
     void testGetByID() {
         webTestClient.get().uri(BeerController.BEER_PATH_ID, 1)
@@ -40,6 +47,7 @@ class BeerControllerTest {
     void testCreateBeerBad() {
         Beer testBeer = BeerRepositoryTest.getTestBeer();
         testBeer.setBeerName("");
+
         webTestClient.post().uri(BeerController.BEER_PATH)
                 .body(Mono.just(testBeer), BeerDTO.class)
                 .header("Content-type", "application/json")
