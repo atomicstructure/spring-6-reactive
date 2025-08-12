@@ -1,5 +1,6 @@
 package com.samantha.spring6reactive.controllers;
 
+import com.samantha.spring6reactive.domain.Beer;
 import com.samantha.spring6reactive.models.BeerDTO;
 import com.samantha.spring6reactive.repositories.BeerRepositoryTest;
 import org.junit.jupiter.api.Test;
@@ -34,6 +35,16 @@ class BeerControllerTest {
                 .expectBody(BeerDTO.class);
     }
 
+
+    @Test
+    void testCreateBeerBad() {
+        Beer testBeer = BeerRepositoryTest.getTestBeer();
+        testBeer.setBeerName("");
+        webTestClient.post().uri(BeerController.BEER_PATH)
+                .body(Mono.just(testBeer), BeerDTO.class)
+                .header("Content-type", "application/json")
+                .exchange();
+    }
     @Test
     void testCreateBeer() {
         webTestClient.post().uri(BeerController.BEER_PATH)
