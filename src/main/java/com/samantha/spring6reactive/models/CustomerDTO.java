@@ -1,5 +1,6 @@
 package com.samantha.spring6reactive.models;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,6 +14,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class CustomerDTO {
     private Integer id;
+
+    @NotBlank
     private String customerName;
     private LocalDateTime createdDate;
     private LocalDateTime lastModifiedDate;
