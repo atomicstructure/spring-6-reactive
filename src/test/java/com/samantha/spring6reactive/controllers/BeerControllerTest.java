@@ -11,6 +11,7 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.reactive.server.SecurityMockServerConfigurers.mockOAuth2Login;
 
 @SpringBootTest
 @AutoConfigureWebTestClient
@@ -21,7 +22,9 @@ class BeerControllerTest {
 
     @Test
     void testListBeers() {
-        webTestClient.get().uri(BeerController.BEER_PATH)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .get().uri(BeerController.BEER_PATH)
                 .exchange()
                 .expectHeader().valueEquals("Content-type", "application/json")
                 .expectBody().jsonPath("$.size()").isEqualTo(5);
@@ -30,13 +33,17 @@ class BeerControllerTest {
 
     @Test
     void testGetByIDNotFound() {
-        webTestClient.get().uri(BeerController.BEER_PATH_ID, 10)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .get().uri(BeerController.BEER_PATH_ID, 10)
                 .exchange()
                 .expectStatus().isNotFound();
     }
     @Test
     void testGetByID() {
-        webTestClient.get().uri(BeerController.BEER_PATH_ID, 1)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .get().uri(BeerController.BEER_PATH_ID, 1)
                 .exchange()
                 .expectHeader().valueEquals("Content-type", "application/json")
                 .expectBody(BeerDTO.class);
@@ -74,7 +81,9 @@ class BeerControllerTest {
 
     @Test
     void testUpdateNotFound() {
-        webTestClient.get().uri(BeerController.BEER_PATH_ID, 10)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .get().uri(BeerController.BEER_PATH_ID, 10)
                 .exchange()
                 .expectStatus().isNotFound();
     }
@@ -88,7 +97,9 @@ class BeerControllerTest {
 
     @Test
     void testDeleteBeerNotFound() {
-        webTestClient.delete().uri(BeerController.BEER_PATH_ID, 90)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .delete().uri(BeerController.BEER_PATH_ID, 90)
                 .header("Content-type", "application/json")
                 .exchange()
                 .expectStatus().isNotFound();
@@ -96,7 +107,9 @@ class BeerControllerTest {
 
     @Test
     void testDeleteBeer() {
-        webTestClient.delete().uri(BeerController.BEER_PATH_ID, 1)
+        webTestClient
+                .mutateWith(mockOAuth2Login())
+                .delete().uri(BeerController.BEER_PATH_ID, 1)
                 .header("Content-type", "application/json")
                 .exchange();
     }
